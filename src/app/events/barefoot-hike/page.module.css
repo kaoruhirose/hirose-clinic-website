@@ -154,6 +154,7 @@
 }
 
 .flowList {
+  list-style: none;
   padding-left: 0;
   margin-block: 0;
 }
