@@ -56,9 +56,19 @@ export default function EventDetails({ ev, flowVisuals, showIntroduction = true,
                 次回の日程は、決まり次第こちらでお知らせします。
               </p>
             ) : (
-              <ul className="rule-list">
-                {ev.dates.map((date) => <li key={date}><span className="text-unit">{date}</span></li>)}
-              </ul>
+              <>
+                <ul className="rule-list">
+                  {ev.dates.map((date) => <li key={date}><span className="text-unit">{date}</span></li>)}
+                </ul>
+                {ev.rainDates && ev.rainDates.length > 0 && (
+                  <p className="quiet-note">
+                    予備日（荒天で中止となった場合の振替日）：
+                    {ev.rainDates.map((date, i, all) => (
+                      <span className="text-unit" key={date}>{date}{i < all.length - 1 && "・"}</span>
+                    ))}
+                  </p>
+                )}
+              </>
             )}
           </dd>
         </div>

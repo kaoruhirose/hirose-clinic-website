@@ -7,6 +7,10 @@ export async function withLatestDates(ev: ClinicEvent): Promise<ClinicEvent> {
     ev.formUrl && ev.formDateQuestion
       ? await fetchFormChoices(ev.formUrl, ev.formDateQuestion)
       : null;
-  return { ...ev, dates: upcomingDates(fromForm ?? ev.dates) };
+  return {
+    ...ev,
+    dates: upcomingDates(fromForm ?? ev.dates),
+    rainDates: ev.rainDates && upcomingDates(ev.rainDates),
+  };
 }
 
