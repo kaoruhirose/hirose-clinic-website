@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import LineText from "@/components/LineText";
 import { PageIntro } from "@/components/Editorial";
 // お知らせ記事の追加・編集は src/lib/news.ts で行う（トップページと共通）。
@@ -17,7 +18,15 @@ export default function News() {
                   <span>{news.category}</span>
                 </div>
                 <h2 className="article-title">{news.title}</h2>
-                <div className="prose"><p><LineText>{news.body}</LineText></p></div>
+                <div className="prose">
+                  {news.body.split("\n\n").map((paragraph, i) => (
+                    <p key={i}>
+                      {paragraph.split("\n").map((line, j) => (
+                        <Fragment key={j}>{j > 0 && <br />}<LineText>{line}</LineText></Fragment>
+                      ))}
+                    </p>
+                  ))}
+                </div>
               </article>
             </li>
           ))}
