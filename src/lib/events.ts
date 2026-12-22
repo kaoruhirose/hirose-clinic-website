@@ -147,7 +147,7 @@ export const fieldworks: ClinicEvent[] = [
     cancellation: [
       { when: "3日前まで", fee: "無料" },
       { when: "2日前〜前日", fee: "参加費の50％" },
-      { when: "当日の無断キャンセル", fee: "参加費の100％" },
+      { when: "当日", fee: "参加費の100％" },
     ],
     cancellationNote: "体調によるキャンセルは、遠慮なくご連絡ください。柔軟に対応いたします。",
     host: {

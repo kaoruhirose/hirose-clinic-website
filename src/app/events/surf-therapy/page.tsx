@@ -45,7 +45,7 @@ export default function SurfTherapy() {
             <dl className="detail-list">
               <div><dt>所要時間</dt><dd>90分</dd></div>
               <div><dt>定員</dt><dd>1〜3名（少人数制）</dd></div>
-              <div><dt>開催場所</dt><dd>材木座海岸・由比ヶ浜海岸などを検討しています。開催日時・集合場所は、お問い合わせの際に個別にご案内します。</dd></div>
+              <div><dt>開催場所</dt><dd>材木座海岸・由比ヶ浜海岸を中心に、通年で開催しています。日時・集合場所は個別にご案内します。</dd></div>
             </dl>
 
             <section className="event-part">
@@ -81,10 +81,16 @@ export default function SurfTherapy() {
             </section>
 
             <section className="event-part">
+              <h2>お支払い方法</h2>
+              <p>銀行振込です。お申し込み後にご案内します。</p>
+            </section>
+
+            <section className="event-part">
               <h2>持ち物・服装</h2>
               <ul className="rule-list">
                 <li>水着・タオル・飲み物をお持ちください。</li>
                 <li>夏季はウェットスーツなしでご参加いただけます。お持ちの方はご持参ください。</li>
+                <li>夏季以外は、ウェットスーツが必要です。</li>
                 <li>ウェットスーツのレンタルは1着1,650円です（参加費とは別料金）。ご希望の方は、お申し込み時にご相談ください。</li>
               </ul>
             </section>
@@ -97,6 +103,22 @@ export default function SurfTherapy() {
             <section className="event-part">
               <h2>波・天候による中止について</h2>
               <p>波や天候の状況により中止する場合は、追加料金なしで別の日程へ振り替えます。</p>
+            </section>
+
+            <section className="event-part">
+              <h2>キャンセルについて</h2>
+              <div className="schedule-wrap">
+                <table className="schedule-table schedule-table--fees">
+                  <caption className="sr-only">サーフセラピーのキャンセル規定</caption>
+                  <thead><tr><th scope="col">ご連絡の時期</th><th scope="col">キャンセル料</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">3日前まで</th><td>無料</td></tr>
+                    <tr><th scope="row">2日前〜前日</th><td>参加費の50％</td></tr>
+                    <tr><th scope="row">当日</th><td>参加費の100％</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>体調によるキャンセルは、遠慮なくご連絡ください。柔軟に対応いたします。</p>
             </section>
 
             <section className="event-part">

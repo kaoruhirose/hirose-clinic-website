@@ -1,8 +1,20 @@
 import { Fragment } from "react";
+import Link from "next/link";
 import LineText from "@/components/LineText";
 import { PageIntro } from "@/components/Editorial";
 // お知らせ記事の追加・編集は src/lib/news.ts で行う（トップページと共通）。
-import { newsItems } from "@/lib/news";
+import { newsItems, type NewsItem } from "@/lib/news";
+
+/** 本文の1行。link の言葉があれば、そこだけリンクにする。 */
+function NewsLine({ line, link }: { line: string; link?: NewsItem["link"] }) {
+  if (!link) return <LineText>{line}</LineText>;
+  return line.split(link.text).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <Link href={link.href} className="underline decoration-[0.5px]">{link.text}</Link>}
+      <LineText>{part}</LineText>
+    </Fragment>
+  ));
+}
 
 export default function News() {
   return (
@@ -22,7 +34,7 @@ export default function News() {
                   {news.body.split("\n\n").map((paragraph, i) => (
                     <p key={i}>
                       {paragraph.split("\n").map((line, j) => (
-                        <Fragment key={j}>{j > 0 && <br />}<LineText>{line}</LineText></Fragment>
+                        <Fragment key={j}>{j > 0 && <br />}<NewsLine line={line} link={news.link} /></Fragment>
                       ))}
                     </p>
                   ))}
