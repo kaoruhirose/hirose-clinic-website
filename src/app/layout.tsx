@@ -35,9 +35,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero.jpg",
-        width: 3024,
-        height: 3251,
+        // LINE や SNS で共有したときのカード専用。小さな正方形に切り取られても富士山が見えるように切り出してある
+        url: "/images/share-card.jpg",
+        width: 1200,
+        height: 630,
         alt: "逗子の海岸から望む富士山と江ノ島の夕景",
       },
     ],
